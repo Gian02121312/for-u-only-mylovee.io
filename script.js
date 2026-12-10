@@ -29,25 +29,52 @@ if (petalLayer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   setInterval(makePetal, 1900);
 }
 
-// Optional personal music: add music.mp3 beside index.html.
+// Personal music: put music.mp3 in the same folder as index.html.
 const musicButton = document.getElementById('musicToggle');
-let birthdayAudio;
 if (musicButton) {
-  birthdayAudio = new Audio('music.mp3');
+  const birthdayAudio = new Audio('music.mp3');
   birthdayAudio.loop = true;
-  musicButton.addEventListener('click', async () => {
+
+  const setLabel = text => { musicButton.innerHTML = `♫ <span>${text}</span>`; };
+
+  const startMusic = async () => {
     try {
-      if (birthdayAudio.paused) {
-        await birthdayAudio.play();
-        musicButton.innerHTML = '♫ <span>Playing</span>';
-      } else {
-        birthdayAudio.pause();
-        musicButton.innerHTML = '♫ <span>Music</span>';
-      }
+      await birthdayAudio.play();
+      sessionStorage.setItem('musicOn', '1');
+      setLabel('Playing');
     } catch {
-      musicButton.innerHTML = '♫ <span>Add music.mp3</span>';
-      setTimeout(() => musicButton.innerHTML = '♫ <span>Music</span>', 2200);
+      setLabel('Music');
     }
+  };
+
+  // Continue from where the song stopped on the previous page.
+  const savedTime = parseFloat(sessionStorage.getItem('musicTime'));
+  if (!isNaN(savedTime)) {
+    birthdayAudio.addEventListener('loadedmetadata', () => {
+      birthdayAudio.currentTime = savedTime;
+    }, { once: true });
+  }
+  if (sessionStorage.getItem('musicOn') === '1') startMusic();
+
+  musicButton.addEventListener('click', async () => {
+    if (birthdayAudio.paused) {
+      try {
+        await birthdayAudio.play();
+        sessionStorage.setItem('musicOn', '1');
+        setLabel('Playing');
+      } catch {
+        setLabel('Add music.mp3');
+        setTimeout(() => setLabel('Music'), 2200);
+      }
+    } else {
+      birthdayAudio.pause();
+      sessionStorage.setItem('musicOn', '0');
+      setLabel('Music');
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    sessionStorage.setItem('musicTime', birthdayAudio.currentTime);
   });
 }
 
