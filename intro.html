@@ -1,56 +1,200 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7e9e7"><title>For Gloejen — A Day Made of You</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7e9e7">
+    <title>For you Gloeee</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body class="home-page">
-  <div class="paper-grain"></div><div class="petal-layer" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="wordmark" href="index.html">g<span>♡</span></a>
-    <nav><a class="active" href="intro.html">Home</a><a href="memories.html">Our memories</a><a href="letter.html">A letter</a><a href="wishes.html">Birthday wishes</a></nav>
-    <button class="music-button" id="musicToggle" type="button">♫ <span>Music</span></button>
-  </header>
-  <main>
-    <section class="cover-hero">
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span></span> A LITTLE GIFT, MADE WITH LOVE</p>
-        <h1>For the girl<br>who makes life<br><em>feel like a story.</em></h1>
-        <p class="script-name">Gloejen, this one's for you.</p>
-        <p class="hero-desc">A tiny place on the internet filled with memories, little words, and all the things I hope make your day feel special.</p>
-        <a class="button button-dark" href="memories.html">Let's turn the page <span>↗</span></a>
-        <p class="tiny-note">TAKE YOUR TIME · THERE'S A SURPRISE ON EVERY PAGE</p>
-      </div>
-      <div class="hero-collage reveal">
-        <div class="back-paper"></div><div class="flower-stamp">✿</div>
-        <div class="tape tape-top"></div>
-        <figure class="polaroid hero-polaroid">
-          <div class="photo-slot tall"><img src="images/hero.jpg" alt="A favorite photo" onerror="this.parentElement.classList.add('empty-photo')"><span class="photo-hint">YOUR FAVORITE PHOTO</span></div>
-          <figcaption>the reason for this little celebration ♡</figcaption>
-        </figure>
-        <div class="mini-polaroid"><div class="photo-slot"><img src="images/memory-1.jpg" alt="A favorite memory" onerror="this.parentElement.classList.add('empty-photo')"><span class="photo-hint">A LITTLE MOMENT</span></div></div>
-        <div class="hand-note">made<br>especially<br>for you <b>♡</b></div>
-        <span class="doodle-star star-one">✳</span><span class="doodle-star star-two">✧</span>
-      </div>
-      <div class="hero-index"><span>VOL. 01 — THE BIRTHDAY EDITION</span><span>11 · 11 · A DAY TO CELEBRATE YOU</span></div>
-    </section>
-    <section class="intro-panel reveal">
-      <p class="eyebrow centered">TODAY, THE WORLD GETS TO CELEBRATE YOU</p>
-      <h2>Another chapter.<br><em>Still my favorite story.</em></h2>
-      <p>May this year bring you the kind of happiness that stays, the kind of peace that feels like home, and little moments that turn into your favorite memories.</p>
-      <a class="text-link" href="wishes.html">A few wishes for you <span>→</span></a>
-      <span class="pressed-flower">✿</span>
-    </section>
-    <section class="page-teasers">
-      <div class="teaser-heading reveal"><p class="eyebrow">A FEW LITTLE CHAPTERS</p><h2>Open when<br><em>you're ready.</em></h2></div>
-      <a class="teaser-card teaser-memory reveal" href="memories.html"><span class="teaser-number">01</span><div class="teaser-art"><span>♡</span><i>✿</i></div><div><small>THE PHOTO ALBUM</small><h3>Moments we keep</h3><p>Little snapshots, forever tucked away.</p></div><b>↗</b></a>
-      <a class="teaser-card teaser-letter reveal" href="letter.html"><span class="teaser-number">02</span><div class="teaser-art"><span>Dear<br>you,</span><i>✧</i></div><div><small>WORDS FROM THE HEART</small><h3>A letter for you</h3><p>Some words deserve their own page.</p></div><b>↗</b></a>
-      <a class="teaser-card teaser-wish reveal" href="wishes.html"><span class="teaser-number">03</span><div class="teaser-art"><span>make<br>a wish</span><i>✿</i></div><div><small>YOUR NEXT CHAPTER</small><h3>All the good things</h3><p>A pocketful of hopes for your year.</p></div><b>↗</b></a>
-    </section>
-    <section class="closing-ribbon reveal"><span>✿</span><p>Here's to you, Gloejen. Today and always.</p><span>♡</span></section>
-  </main>
-  <footer class="site-footer"><a class="wordmark" href="index.html">g<span>♡</span></a><p>MADE ESPECIALLY FOR GLOEJEN</p><span>WITH LOVE · <span id="year"></span></span></footer>
-</body></html>
+    <div class="paper-grain"></div>
+    <div class="petal-layer" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <a class="wordmark" href="index.html">g<span>♡</span></a>
+
+        <nav>
+            <a class="active" href="intro.html">Home</a>
+            <a href="memories.html">Our memories</a>
+            <a href="letter.html">A letter</a>
+            <a href="wishes.html">Birthday wishes</a>
+        </nav>
+
+        <button class="music-button" id="musicToggle" type="button">
+            ♫ <span>click me music</span>
+        </button>
+    </header>
+
+    <main>
+        <section class="cover-hero">
+            <div class="hero-copy reveal">
+                <p class="eyebrow">
+                    A LITTLE GIFT, MADE ESPECIALLY FOR YOU
+                </p>
+
+                <h1>
+                    For my little baby girl <br>
+                    who makes my life<br>
+                    <em>feel like a story </em>
+                </h1>
+
+                <p class="script-name">Gloejen, this one is only for you.</p>
+
+                <p class="hero-desc">
+                    A little corner I made just for you babiii, filled with our memories, the words I don't always know how to say, and all the little things I wish I could give you every day 🥰. I hope this makes you feel as special as you truly are, Loveyy. ♡
+
+                <a class="button button-dark" href="memories.html">
+                    You turn the page <span>↗</span>
+                </a>
+
+                <p class="tiny-note">
+                    TAKE YOUR TIME 😁 THERE'S A SURPRISE ON EVERY PAGE PO
+                </p>
+            </div>
+
+            <div class="hero-collage reveal">
+                <div class="back-paper"></div>
+                <div class="flower-stamp">✿</div>
+                <div class="tape tape-top"></div>
+
+                <figure class="polaroid hero-polaroid">
+                    <div class="photo-slot tall">
+                        <img src="images/PIC 2 - HOME.jpeg" alt="A favorite photo" onerror="this.parentElement.classList.add('empty-photo')">
+                    </div>
+
+                    <figcaption>
+                        the reason for this little celebration ♡
+                    </figcaption>
+                </figure>
+
+                <div class="mini-polaroid">
+                    <div class="photo-slot">
+                        <img src="images/PIC 5 - HOME.jpeg" alt="A favorite memory" onerror="this.parentElement.classList.add('empty-photo')">
+                    </div>
+                </div>
+
+                <div class="hand-note">
+                    made<br>
+                    especially<br>
+                    for you <b>♡</b>
+                </div>
+
+                <span class="doodle-star star-one">✳</span>
+                <span class="doodle-star star-two">✧</span>
+            </div>
+
+            <div class="hero-index">
+                <span>HAPPY 19TH BIRTHDAY GLOEEEEE!!</span>
+                <span>12 · 11 · 26 -A DAY TO CELEBRATE YOUR SPECIAL DAY</span>
+            </div>
+        </section>
+
+        <section class="intro-panel reveal">
+            <p class="eyebrow centered">
+                TODAY, LET THE WORLD GETS TO CELEBRATE YOU
+            </p>
+
+            <h2>
+                Another chapter lovee.<br>
+                <em>Still my favorite story 😊</em>
+            </h2>
+
+            <p>
+                May this year bring you the kind of happiness that stays with you, the kind of peace that feels like home, and moments that turn into your favorite memories hehehehe
+            </p>
+
+            <a class="text-link" href="wishes.html">
+                My few wishes for you <span>→</span>
+            </a>
+
+            <span class="pressed-flower">✿</span>
+        </section>
+
+        <section class="page-teasers">
+            <div class="teaser-heading reveal">
+                <p class="eyebrow">A FEW LITTLE CHAPTERS FOR U</p>
+
+                <h2>
+                    Open when<br>
+                    <em>you're ready 😘</em>
+                </h2>
+            </div>
+
+            <a class="teaser-card teaser-memory reveal" href="memories.html">
+                <span class="teaser-number">01</span>
+
+                <div class="teaser-art">
+                    <span>📸</span>
+                    <i>✿</i>
+                </div>
+
+                <div>
+                    <small>THE PHOTO ALBUM</small>
+                    <h3>Moments we keep</h3>
+                    <p>Little moments with you, forever cherished</p>
+                </div>
+
+                <b>↗</b>
+            </a>
+
+            <a class="teaser-card teaser-letter reveal" href="letter.html">
+                <span class="teaser-number">02</span>
+
+                <div class="teaser-art">
+                    <span>Dear<br>youuu,</span>
+                    <i>✧</i>
+                </div>
+
+                <div>
+                    <small>WORDS FROM MY HEART</small>
+                    <h3>A letter for you</h3>
+                    <p>Words I wrote just for you ♡</p>
+                </div>
+
+                <b>↗</b>
+            </a>
+
+            <a class="teaser-card teaser-wish reveal" href="wishes.html">
+                <span class="teaser-number">03</span>
+
+                <div class="teaser-art">
+                    <span>make<br>a wish</span>
+                    <i>✿</i>
+                </div>
+
+                <div>
+                    <small>YOUR NEXT CHAPTER</small>
+                    <h3>All the good things</h3>
+                    <p>A pocketful of hopes for your year</p>
+                </div>
+
+                <b>↗</b>
+            </a>
+        </section>
+
+        <section class="closing-ribbon reveal">
+            <span>✿</span>
+            <p>I'm always here for you, Gloeee. Today and always 😉</p>
+            <span>♡</span>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="wordmark" href="index.html">g<span>♡</span></a>
+
+        <p>MADE ESPECIALLY FOR MY LOVE</p>
+
+        <span>YOUR HUBBY · <span id="year"></span></span>
+    </footer>
+</body>
+</html>
