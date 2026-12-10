@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>I Love You Sayang</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap">
+
+  <style>
+    :root {
+      --bg: #07070f;
+      --rain: #ff4f9a;
+      --rain-hi: #ffd3e6;
+      --dot: #f4f3c4;
+      --msg: #ff8a65;
+      --cta: #ffb3d4;
+      --load-bg: #040406;
+      --load-pink: #ff5fa2;
+      --load-text: #c24c85;
+      --load-track: #1d1d22;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #07070f;
+        --rain: #ff4f9a;
+        --rain-hi: #ffd3e6;
+        --dot: #f4f3c4;
+        --msg: #ff8a65;
+        --cta: #ffb3d4;
+        --load-bg: #040406;
+        --load-pink: #ff5fa2;
+        --load-text: #c24c85;
+        --load-track: #1d1d22;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #07070f;
+      --rain: #ff4f9a;
+      --rain-hi: #ffd3e6;
+      --dot: #f4f3c4;
+      --msg: #ff8a65;
+      --cta: #ffb3d4;
+      --load-bg: #040406;
+      --load-pink: #ff5fa2;
+      --load-text: #c24c85;
+      --load-track: #1d1d22;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* ---------- scene 1: matrix + heart ---------- */
+    #scene1 {
+      transition: opacity .9s ease;
+    }
+
+    canvas {
+      position: fixed;
+      left: 0;
+      top: 0;
+    }
+
+    
+    #msg {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        margin: 0;
+        transform: translate(-50%, -50%);
+        white-space: nowrap;
+        font-family: "Monotype Corsiva", cursive;
+        font-weight: 700;
+
+        background: linear-gradient(
+            90deg,
+            #ff4d6d,
+            #ff914d,
+            #ffe066,
+            #70d6a3,
+            #4dabf7,
+            #9b72f2,
+            #ff70b8,
+            #ff4d6d
+        );
+
+        background-size: 300% auto;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        filter: drop-shadow(0 0 10px rgba(255, 180, 220, 0.5));
+
+        animation: rainbowFlow 6s linear infinite;
+
+        opacity: 0;
+        transition: opacity 1.8s ease;
+        pointer-events: none;
+    }
+
+    @keyframes rainbowFlow {
+        0% {
+            background-position: 0% center;
+        }
+
+        100% {
+            background-position: 300% center;
+        }
+    }
+
+
+    #cta {
+      position: fixed;
+      left: 50%;
+      top: 80%;
+      transform: translateX(-50%);
+      margin: 0;
+      padding: .4em .9em;
+      border: 0;
+      background: none;
+      white-space: nowrap;
+      font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive, sans-serif;
+      font-weight: 700;
+      color: var(--cta);
+      text-shadow: 0 0 12px rgba(255, 105, 180, .7);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #cta.show {
+      opacity: 1;
+      pointer-events: auto;
+      animation: ctaPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes ctaPulse {
+      50% {
+        transform: translateX(-50%) scale(1.07);
+      }
+    }
+
+    /* ---------- scene 2: loading memories ---------- */
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--load-bg);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .9s ease, visibility 0s .9s;
+    }
+
+    #loading.on {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .9s ease;
+    }
+
+    .ld-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ld-heart {
+      width: clamp(36px, 8vw, 60px);
+      height: auto;
+      margin-bottom: 28px;
+      fill: var(--load-pink);
+      filter: drop-shadow(0 0 8px rgba(255, 80, 150, .9)) drop-shadow(0 0 22px rgba(255, 80, 150, .5));
+      animation: ldBeat 1.2s ease-in-out infinite;
+    }
+
+    @keyframes ldBeat {
+
+      0%,
+      100% {
+        transform: scale(.92);
+      }
+
+      50% {
+        transform: scale(1.12);
+      }
+    }
+
+    .ld-text {
+      margin: 0 0 20px;
+      padding-left: .6em;
+      font-family: "Montserrat", "Josefin Sans", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300;
+      font-size: clamp(11px, 3vw, 16px);
+      letter-spacing: .6em;
+      color: var(--load-text);
+      white-space: nowrap;
+    }
+
+    .ld-bar {
+      width: 65%;
+      height: 1px;
+      margin-bottom: 18px;
+      background: var(--load-track);
+    }
+
+    .ld-bar i {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--load-pink), #ff8cc0);
+      box-shadow: 0 0 6px rgba(255, 95, 162, .6);
+    }
+
+    .ld-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ld-dots b {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--load-pink);
+      animation: ldDot 1.2s ease-in-out infinite;
+    }
+
+    .ld-dots b:nth-child(2) {
+      animation-delay: .2s;
+    }
+
+    .ld-dots b:nth-child(3) {
+      animation-delay: .4s;
+    }
+
+    @keyframes ldDot {
+
+      0%,
+      100% {
+        opacity: .25;
+        transform: scale(.7);
+      }
+
+      40% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+
+    #ldHint {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      margin: 0;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #55555f;
+      opacity: 0;
+      transition: opacity .8s ease;
+    }
+
+    #ldHint.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="scene1">
+    <canvas id="rain"></canvas>
+    <canvas id="fx"></canvas>
+    <h1 id="msg">I Love You Gloejen</h1>
+    <button id="cta" type="button">click me loveyyy&#129392;</button>
+  </div>
+
+  <div id="loading" aria-hidden="true">
+    <div class="ld-wrap">
+      <svg class="ld-heart" viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+      <p class="ld-text">LOADING MEMORIES</p>
+      <div class="ld-bar"><i id="ldFill"></i></div>
+      <div class="ld-dots"><b></b><b></b><b></b></div>
+    </div>
+    <p id="ldHint">Next page is not connected yet. Set NEXT_PAGE in the code.</p>
+  </div>
+
+  <script>
+    (function () {
+
+      /* ---- edit these ---- */
+      var NEXT_PAGE = "intro.html";   // <-- paste the link of your next page here, e.g. "intro.html"
+      var WORDS = [
+        ["You", 1500],      // word, ms on screen
+        ["Are", 1400],
+        ["My", 1400],
+        ["Love", 1700]
+      ];
+      /* -------------------- */
+
+      var rc = document.getElementById('rain');
+      var pc = document.getElementById('fx');
+      var msg = document.getElementById('msg');
+      var cta = document.getElementById('cta');
+      var scene1 = document.getElementById('scene1');
+      var loading = document.getElementById('loading');
+      var fill = document.getElementById('ldFill');
+      var hint = document.getElementById('ldHint');
+      var rx = rc.getContext('2d');
+      var px = pc.getContext('2d');
+      var cs = getComputedStyle(document.documentElement);
+
+      var W, H, dpr, cols, raf;
+      var drops = [];
+      var P = [];
+      var shape = 'dot';
+      var cur = null;
+      var cx = 0;
+      var cy = 0;
+      var started = false;
+      var BG, RAIN, HI, DOT;
+
+      var FS = 16;
+      var CH = '01♥0o1';
+
+      function V(n) {
+        return cs.getPropertyValue(n).trim();
+      }
+
+      /* ---------- setup / resize ---------- */
+      function size() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = innerWidth;
+        H = innerHeight;
+
+        BG = V('--bg');
+        RAIN = V('--rain');
+        HI = V('--rain-hi');
+        DOT = V('--dot');
+
+        [rc, pc].forEach(function (c) {
+          c.width = W * dpr;
+          c.height = H * dpr;
+          c.style.width = W + 'px';
+          c.style.height = H + 'px';
+        });
+
+        rx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        px.setTransform(dpr, 0, 0, dpr, 0, 0);
+        rx.fillStyle = BG;
+        rx.fillRect(0, 0, W, H);
+
+        cols = Math.ceil(W / FS);
+        drops = [];
+        for (var i = 0; i < cols; i++) {
+          drops.push({
+            y: -Math.random() * 60,
+            v: .25 + Math.random() * .6,
+            row: -1
+          });
+        }
+      }
+
+      /* ---------- matrix rain ---------- */
+      function rain() {
+        rx.globalAlpha = .07;
+        rx.fillStyle = BG;
+        rx.fillRect(0, 0, W, H);
+        rx.globalAlpha = 1;
+        rx.font = FS + 'px monospace';
+
+        for (var i = 0; i < cols; i++) {
+          var d = drops[i];
+          d.y += d.v;
+          var r = d.y | 0;
+
+          if (r !== d.row && r >= 0) {
+            d.row = r;
+            rx.fillStyle = Math.random() < .15 ? HI : RAIN;
+            rx.fillText(CH.charAt(Math.random() * CH.length | 0), i * FS, r * FS);
+          }
+
+          if (d.y * FS > H && Math.random() > .975) {
+            d.y = -Math.random() * 20;
+            d.row = -1;
+          }
+        }
+      }
+
+      /* ---------- heart sprite ---------- */
+      var sp = document.createElement('canvas');
+      sp.width = sp.height = 40;
+
+      (function () {
+        var c = sp.getContext('2d');
+        var g = c.createLinearGradient(0, 4, 0, 36);
+        g.addColorStop(0, '#ffa6d8');
+        g.addColorStop(1, '#ff3e96');
+        c.fillStyle = g;
+        c.beginPath();
+        c.moveTo(20, 37);
+        c.bezierCurveTo(1, 23, 1, 3, 20, 13);
+        c.bezierCurveTo(39, 3, 39, 23, 20, 37);
+        c.fill();
+      })();
+
+      /* ---------- particles ---------- */
+      function ens(n) {
+        while (P.length < n) {
+          P.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: 0,
+            vy: 0,
+            tx: 0,
+            ty: 0,
+            m: 0,
+            r: 3,
+            hs: 8,
+            s: Math.random()
+          });
+        }
+      }
+
+      function burst(p, s) {
+        var a = Math.random() * 6.283;
+        var v = s * (.4 + Math.random());
+        p.vx = Math.cos(a) * v;
+        p.vy = Math.sin(a) * v;
+      }
+
+      function assign(pts, fn) {
+        for (var i = pts.length - 1; i > 0; i--) {
+          var j = Math.random() * (i + 1) | 0;
+          var t = pts[i];
+          pts[i] = pts[j];
+          pts[j] = t;
+        }
+
+        ens(pts.length);
+
+        for (var k = 0; k < P.length; k++) {
+          var p = P[k];
+          if (k < pts.length) {
+            p.m = 1;
+            p.tx = pts[k][0];
+            p.ty = pts[k][1];
+            fn(p);
+          } else if (p.m) {
+            p.m = 0;
+            burst(p, 3);
+          }
+        }
+      }
+
+      /* ---------- shapes ---------- */
+      function formText(str) {
+        cur = function () { formText(str); };
+        shape = 'dot';
+        msg.style.opacity = 0;
+
+        var o = document.createElement('canvas');
+        o.width = W;
+        o.height = H;
+        var c = o.getContext('2d');
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+
+        c.font = '900 100px "Arial Black", Arial, sans-serif';
+        var F = Math.min(100 * W * .8 / c.measureText(str).width, H * .42);
+        c.font = '900 ' + F + 'px "Arial Black", Arial, sans-serif';
+        c.fillText(str, W / 2, H / 2);
+
+        var g = Math.max(5, Math.round(F / 16));
+        var d = c.getImageData(0, 0, W, H).data;
+        var pts = [];
+
+        for (var y = g / 2; y < H; y += g) {
+          for (var x = g / 2; x < W; x += g) {
+            if (d[((y | 0) * W + (x | 0)) * 4 + 3] > 130) {
+              pts.push([x, y]);
+            }
+          }
+        }
+
+        assign(pts, function (p) {
+          p.r = g * .4;
+        });
+      }
+
+      function scatter() {
+        cur = null;
+        shape = 'dot';
+        msg.style.opacity = 0;
+        for (var i = 0; i < P.length; i++) {
+          P[i].m = 0;
+          burst(P[i], 7);
+        }
+      }
+
+      function heart() {
+        cur = heart;
+        shape = 'heart';
+
+        var u = Math.min(W * .9, H * .7) / 34;
+        var pts = [];
+        var n = 1100;
+        cx = W / 2;
+        cy = H / 2;
+
+        for (var i = 0; i < n; i++) {
+          var t = Math.random() * 6.283;
+          var x = 16 * Math.pow(Math.sin(t), 3);
+          var y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+          var k = 1 - Math.pow(Math.random(), 1.6) * .16;
+
+          pts.push([
+            cx + x * k * u + (Math.random() - .5) * u * .5,
+            cy - (y + 2.5) * k * u + (Math.random() - .5) * u * .5
+          ]);
+        }
+
+        assign(pts, function (p) {
+          p.hs = (4 + Math.random() * 5) * u / 9;
+        });
+
+        msg.style.fontSize = (u * 2.1) + 'px';
+        msg.style.top = cy + 'px';
+        msg.style.opacity = 1;
+
+        /* "click me" sits under the lower tip of the heart */
+        cta.style.fontSize = Math.max(14, u * 1.5) + 'px';
+        cta.style.top = (cy + u * 16) + 'px';
+      }
+
+      /* ---------- main loop ---------- */
+      function frame(now) {
+        rain();
+        px.clearRect(0, 0, W, H);
+
+        var beat = 1 + .04 * Math.sin(now / 230);
+        var i, p;
+
+        px.strokeStyle = 'rgba(255,255,255,.75)';
+        px.lineWidth = 1.8;
+        px.lineCap = 'round';
+        px.beginPath();
+
+        for (i = 0; i < P.length; i++) {
+          p = P[i];
+
+          if (p.m) {
+            var tx = p.tx;
+            var ty = p.ty;
+
+            if (shape === 'heart') {
+              tx = cx + (tx - cx) * beat + Math.sin(now / 400 + p.s * 40) * 1.5;
+              ty = cy + (ty - cy) * beat + Math.cos(now / 430 + p.s * 40) * 1.5;
+            }
+
+            p.x += (tx - p.x) * .1;
+            p.y += (ty - p.y) * .1;
+
+          } else {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx = p.vx * .985 + (Math.random() - .5) * .15;
+            p.vy = p.vy * .985 + (Math.random() - .5) * .15;
+
+            if (p.x < -10) {
+              p.x = W + 10;
+            } else if (p.x > W + 10) {
+              p.x = -10;
+            }
+
+            if (p.y < -10) {
+              p.y = H + 10;
+            } else if (p.y > H + 10) {
+              p.y = -10;
+            }
+
+            px.moveTo(p.x, p.y);
+            px.lineTo(p.x - p.vx * 1.5, p.y - p.vy * 1.5);
+          }
+        }
+
+        px.stroke();
+
+        if (shape === 'dot') {
+          px.fillStyle = DOT;
+          px.beginPath();
+          for (i = 0; i < P.length; i++) {
+            p = P[i];
+            if (p.m) {
+              px.moveTo(p.x + p.r, p.y);
+              px.arc(p.x, p.y, p.r, 0, 6.283);
+            }
+          }
+          px.fill();
+        } else {
+          for (i = 0; i < P.length; i++) {
+            p = P[i];
+            if (p.m) {
+              px.drawImage(sp, p.x - p.hs / 2, p.y - p.hs / 2, p.hs, p.hs);
+            }
+          }
+        }
+
+        raf = requestAnimationFrame(frame);
+      }
+
+      /* ---------- timeline ---------- */
+      function sleep(ms) {
+        return new Promise(function (resolve) {
+          setTimeout(resolve, ms);
+        });
+      }
+
+      async function play() {
+        scatter();
+        await sleep(2200);
+
+        var seq = ['3', '2', '1'];
+        for (var i = 0; i < seq.length; i++) {
+          formText(seq[i]);
+          await sleep(1000);
+        }
+
+        scatter();
+        await sleep(2200);
+
+        for (var j = 0; j < WORDS.length; j++) {
+          formText(WORDS[j][0]);
+          await sleep(WORDS[j][1]);
+        }
+
+        scatter();
+        await sleep(1600);
+
+        heart();
+        await sleep(3000);
+
+        /* all animations done -> show the clickable text */
+        cta.classList.add('show');
+      }
+
+      /* ---------- loading memories ---------- */
+      function goNext() {
+        if (NEXT_PAGE) {
+          loading.classList.remove('on');
+          setTimeout(function () {
+            location.href = NEXT_PAGE;
+          }, 900);
+        } else {
+          hint.classList.add('show');
+        }
+      }
+
+      function runLoader() {
+        var DUR = 3800;                       // total loading time (ms)
+        var K = 3.2;                          // ease-out strength (fast start, slow finish)
+        var norm = 1 - Math.exp(-K);
+        var t0 = performance.now();
+
+        function step(now) {
+          var x = Math.min(1, (now - t0) / DUR);
+          var p = (1 - Math.exp(-K * x)) / norm;
+          fill.style.width = (p * 100) + '%';
+
+          if (x < 1) {
+            requestAnimationFrame(step);
+          } else {
+            setTimeout(goNext, 500);
+          }
+        }
+
+        step(t0);
+      }
+
+      function startLoading() {
+        if (started) return;
+        started = true;
+
+        cta.classList.remove('show');
+        scene1.style.opacity = 0;
+
+        setTimeout(function () {
+          cancelAnimationFrame(raf);
+          scene1.style.display = 'none';
+          loading.classList.add('on');
+          runLoader();
+        }, 900);
+      }
+
+      /* ---------- events + start ---------- */
+      addEventListener('resize', function () {
+        if (started) return;
+        size();
+        if (cur) cur();
+      });
+
+      cta.addEventListener('click', startLoading);
+
+      size();
+      raf = requestAnimationFrame(frame);
+      play();
+
+    })();
+  </script>
+</body>
+
+</html>
